@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinCalc India — GST, EMI & Bill Splitter</title>
+  <meta name="description" content="Free Indian finance calculator — GST calculator, EMI loan calculator, and bill splitter. No signup, no ads, instant results." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">₹</span>
+        <span class="logo-text">FinCalc <span class="logo-accent">India</span></span>
+      </div>
+      <a class="dh-button" href="https://digitalheroesco.com" target="_blank" rel="noopener">
+        Built for Digital Heroes
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Free · No Signup · Instant Results</p>
+      <h1 class="hero-title">The Finance Toolkit<br/>Every Indian Needs</h1>
+      <p class="hero-sub">GST breakdowns, EMI schedules, and bill splits — all in one place, completely free.</p>
+      <div class="tab-nav" role="tablist">
+        <button class="tab-btn active" role="tab" data-tab="gst" aria-selected="true">GST Calculator</button>
+        <button class="tab-btn" role="tab" data-tab="emi" aria-selected="false">EMI Calculator</button>
+        <button class="tab-btn" role="tab" data-tab="split" aria-selected="false">Bill Splitter</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN TOOL AREA -->
+  <main class="tool-area">
+
+    <!-- ===== GST CALCULATOR ===== -->
+    <section class="tool-panel active" id="tab-gst" role="tabpanel">
+      <div class="panel-grid">
+        <div class="input-card">
+          <h2 class="card-title">GST Calculator</h2>
+          <p class="card-desc">Calculate GST-inclusive or exclusive prices instantly.</p>
+
+          <div class="field-group">
+            <label class="field-label" for="gst-amount">Amount (₹)</label>
+            <div class="input-wrap">
+              <span class="input-prefix">₹</span>
+              <input class="field-input" type="number" id="gst-amount" placeholder="10000" min="0" step="0.01" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">GST Rate</label>
+            <div class="rate-chips" id="gst-rate-chips">
+              <button class="chip active" data-rate="5">5%</button>
+              <button class="chip" data-rate="12">12%</button>
+              <button class="chip active-default" data-rate="18">18%</button>
+              <button class="chip" data-rate="28">28%</button>
+              <button class="chip" data-rate="custom">Custom</button>
+            </div>
+            <input class="field-input custom-input hidden" type="number" id="gst-custom-rate" placeholder="Enter rate %" min="0" max="100" />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Calculate</label>
+            <div class="toggle-row">
+              <button class="toggle-btn active" id="gst-excl-btn">Add GST (Exclusive)</button>
+              <button class="toggle-btn" id="gst-incl-btn">Remove GST (Inclusive)</button>
+            </div>
+          </div>
+
+          <button class="calc-btn" id="gst-calc-btn">Calculate GST →</button>
+        </div>
+
+        <div class="result-card" id="gst-result-card">
+          <div class="result-placeholder">
+            <div class="placeholder-icon">₹</div>
+            <p>Enter an amount and hit Calculate</p>
+          </div>
+          <div class="result-content hidden">
+            <h3 class="result-title">GST Breakdown</h3>
+            <div class="result-table">
+              <div class="result-row">
+                <span class="result-label">Base Amount</span>
+                <span class="result-value" id="gst-base">—</span>
+              </div>
+              <div class="result-row highlight">
+                <span class="result-label">CGST (<span id="cgst-rate-label">9</span>%)</span>
+                <span class="result-value" id="gst-cgst">—</span>
+              </div>
+              <div class="result-row highlight">
+                <span class="result-label">SGST (<span id="sgst-rate-label">9</span>%)</span>
+                <span class="result-value" id="gst-sgst">—</span>
+              </div>
+              <div class="result-row total">
+                <span class="result-label">Total GST</span>
+                <span class="result-value" id="gst-total-tax">—</span>
+              </div>
+              <div class="result-row grand-total">
+                <span class="result-label">Final Amount</span>
+                <span class="result-value" id="gst-final">—</span>
+              </div>
+            </div>
+            <div class="igst-note">
+              <span>IGST (Interstate) = </span>
+              <span id="gst-igst">—</span>
+            </div>
+            <button class="copy-btn" id="gst-copy-btn">Copy Results</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EMI CALCULATOR ===== -->
+    <section class="tool-panel" id="tab-emi" role="tabpanel">
+      <div class="panel-grid">
+        <div class="input-card">
+          <h2 class="card-title">EMI Calculator</h2>
+          <p class="card-desc">Home loan, car loan, personal loan — see your monthly payment instantly.</p>
+
+          <div class="field-group">
+            <label class="field-label" for="emi-principal">Loan Amount (₹)</label>
+            <div class="input-wrap">
+              <span class="input-prefix">₹</span>
+              <input class="field-input" type="number" id="emi-principal" placeholder="500000" min="0" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="emi-rate">Annual Interest Rate (%)</label>
+            <div class="input-wrap">
+              <input class="field-input" type="number" id="emi-rate" placeholder="8.5" min="0" max="100" step="0.1" />
+              <span class="input-suffix">% p.a.</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="emi-tenure">Loan Tenure</label>
+            <div class="tenure-wrap">
+              <input class="field-input tenure-input" type="number" id="emi-tenure" placeholder="20" min="1" />
+              <div class="tenure-toggle">
+                <button class="tenure-btn active" id="tenure-yr">Years</button>
+                <button class="tenure-btn" id="tenure-mo">Months</button>
+              </div>
+            </div>
+          </div>
+
+          <button class="calc-btn" id="emi-calc-btn">Calculate EMI →</button>
+        </div>
+
+        <div class="result-card" id="emi-result-card">
+          <div class="result-placeholder">
+            <div class="placeholder-icon">🏦</div>
+            <p>Enter loan details and hit Calculate</p>
+          </div>
+          <div class="result-content hidden">
+            <h3 class="result-title">EMI Breakdown</h3>
+            <div class="emi-hero-number">
+              <span class="emi-label">Monthly EMI</span>
+              <span class="emi-big" id="emi-monthly">—</span>
+            </div>
+            <div class="result-table">
+              <div class="result-row">
+                <span class="result-label">Principal Amount</span>
+                <span class="result-value" id="emi-principal-out">—</span>
+              </div>
+              <div class="result-row highlight">
+                <span class="result-label">Total Interest</span>
+                <span class="result-value" id="emi-interest-out">—</span>
+              </div>
+              <div class="result-row grand-total">
+                <span class="result-label">Total Payment</span>
+                <span class="result-value" id="emi-total-out">—</span>
+              </div>
+            </div>
+            <div class="donut-wrap">
+              <canvas id="emi-chart" width="180" height="180"></canvas>
+              <div class="donut-legend">
+                <div class="legend-item"><span class="legend-dot principal"></span> Principal</div>
+                <div class="legend-item"><span class="legend-dot interest"></span> Interest</div>
+              </div>
+            </div>
+            <button class="copy-btn" id="emi-copy-btn">Copy Results</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BILL SPLITTER ===== -->
+    <section class="tool-panel" id="tab-split" role="tabpanel">
+      <div class="panel-grid">
+        <div class="input-card">
+          <h2 class="card-title">Bill Splitter</h2>
+          <p class="card-desc">Split restaurant bills, trips, or shared expenses with custom names.</p>
+
+          <div class="field-group">
+            <label class="field-label" for="split-total">Total Bill Amount (₹)</label>
+            <div class="input-wrap">
+              <span class="input-prefix">₹</span>
+              <input class="field-input" type="number" id="split-total" placeholder="2400" min="0" step="0.01" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="split-tip">Tip / Service Charge (%)</label>
+            <div class="input-wrap">
+              <input class="field-input" type="number" id="split-tip" placeholder="10" min="0" max="100" step="1" value="0" />
+              <span class="input-suffix">%</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">People</label>
+            <div id="people-list" class="people-list">
+              <div class="person-row" data-id="1">
+                <input class="person-name" type="text" placeholder="Person 1" value="Person 1" />
+                <input class="person-share" type="number" placeholder="1" value="1" min="0.1" step="0.1" />
+                <span class="share-label">share</span>
+                <button class="remove-person" title="Remove">✕</button>
+              </div>
+              <div class="person-row" data-id="2">
+                <input class="person-name" type="text" placeholder="Person 2" value="Person 2" />
+                <input class="person-share" type="number" placeholder="1" value="1" min="0.1" step="0.1" />
+                <span class="share-label">share</span>
+                <button class="remove-person" title="Remove">✕</button>
+              </div>
+            </div>
+            <button class="add-person-btn" id="add-person-btn">+ Add Person</button>
+          </div>
+
+          <button class="calc-btn" id="split-calc-btn">Split Bill →</button>
+        </div>
+
+        <div class="result-card" id="split-result-card">
+          <div class="result-placeholder">
+            <div class="placeholder-icon">🧾</div>
+            <p>Enter bill details and hit Split Bill</p>
+          </div>
+          <div class="result-content hidden">
+            <h3 class="result-title">Each Person Pays</h3>
+            <div id="split-results-list" class="split-results-list"></div>
+            <div class="result-table" style="margin-top:1rem">
+              <div class="result-row">
+                <span class="result-label">Bill Subtotal</span>
+                <span class="result-value" id="split-subtotal">—</span>
+              </div>
+              <div class="result-row highlight">
+                <span class="result-label">Tip Amount</span>
+                <span class="result-value" id="split-tip-amount">—</span>
+              </div>
+              <div class="result-row grand-total">
+                <span class="result-label">Grand Total</span>
+                <span class="result-value" id="split-grand">—</span>
+              </div>
+            </div>
+            <button class="copy-btn" id="split-copy-btn">Copy Results</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="author-block">
+        <p class="author-name">Built by <strong>Tannu Sehrawat</strong></p>
+        <p class="author-email"><a href="mailto:tannuhry@gmail.com">tannuhry@gmail.com</a></p>
+      </div>
+      <div class="footer-links">
+        <a href="https://digitalheroesco.com" target="_blank" class="dh-button-sm">Built for Digital Heroes</a>
+      </div>
+    </div>
+    <p class="footer-note">Free forever · No ads · No tracking · Open source</p>
+  </footer>
+
+  <div class="toast" id="toast">Copied to clipboard!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
